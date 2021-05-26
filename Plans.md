@@ -10,6 +10,7 @@ Ideas knocking about in my head
     * maybe 4x 44C1000 chips (1M x 4) to give 2048kB
     * maybe 4x (512k x 8) to give 2048kB
     * Needs checking on some methods people have used, likely involving hacks from Gary and Agnus and some RAS rejigging.
+    * XCLK issues with the 2Meg chip, needs some kind of external XCLK mux circuit, on A3000 it is inside Gary etc. See [https://www.vcfed.org/forum/forum/genres/commodore/77272-amiga-2000-2mb-chip-ram-upgrade-and-genlock-timing](https://www.vcfed.org/forum/forum/genres/commodore/77272-amiga-2000-2mb-chip-ram-upgrade-and-genlock-timing)
 
 * Support for 16 or 28Mhz 68000 as a cheap nasty hack, not really more than just a bit of playing.
     * if using the 68HC000 to go above it would need some local clock changes and some logic to sort out the EClk for CIA access,
