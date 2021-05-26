@@ -1,0 +1,41 @@
+kicad-amiga2000 -- Forked from [https://github.com/rhaamo/kicad-amiga2000](https://github.com/rhaamo/kicad-amiga2000)
+
+This is mostly a bit of fiddling to get back into kicad and also consider some Amiga 2000 related messing about.
+
+Some ideas that have been knocking about in my head over the state of my own A2000 and maybe trying an update to make sure it still works into the future and to see what interesting things can be done.
+
+Ideas knocking about in my head
+
+* Change the chipram from 8x (256k x 4) (1 Megabyte) to support the chance to use a 2MB Agnus directly, with jumpers to chose 512/1024/2048 versions.
+    * maybe 4x 44C1000 chips (1M x 4) to give 2048kB
+    * maybe 4x (512k x 8) to give 2048kB
+    * Needs checking on some methods people have used, likely involving hacks from Gary and Agnus and some RAS rejigging.
+
+* Support for 16 or 28Mhz 68000 as a cheap nasty hack, not really more than just a bit of playing.
+    * if using the 68HC000 to go above it would need some local clock changes and some logic to sort out the EClk for CIA access,
+    * If changing things, maybe a cpld to remove the Data bus buffers and it can then include this logic etc. Then jumpers to select clock 2x, 4x mode etc.
+
+* CIAs replaced with a CPLD
+    * Saves having to source CIAs and can change the protection on the I/O to stop them dying when hot plugging etc
+
+* Gary & Ramsey replaced with CPLD/FPGA?
+    * Is an idea, could maybe help having to source them and by doing that could help with the Chipram update and possibly some other bits as well.
+    * CIAs into same FPGA?1?
+
+* Replace video hybrid with [https://github.com/SukkoPera/OpenAmigaVideoHybrid](https://github.com/SukkoPera/OpenAmigaVideoHybrid)
+    * Either as a socketed or directly on the motherboard option.
+
+* Power supply change to allow ATX directly
+    * Use ATX 20/24 pin connector.
+    * Need to generate the -5 directly from 12V
+    * Consider just using +/-12V and generating +/-5v directly? Or even just using 12V and generate everything on board?
+
+* Flashrom replacement for Kickstart?
+    * Allow maybe 2 images, and allow selection between the two.
+    * Potentially allow (with the gary and other changes) allow the non usedimage to be written to? Could be interesting.
+    * Initial image programming? Maybe sockets for chips? (2x 8bit wide?)
+    * Needs looking into, would like it use existing KS ROM maybe and have flash as a "switchable" update. Need to see if there are any parallel flash chips that can be programmed via SPI or such.
+
+* Built in flicker fixer?
+    * With header on board to allow a DB15 to be connected.
+    * Needs to pass though > 15kHz modes.
