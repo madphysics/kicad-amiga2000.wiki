@@ -22,6 +22,8 @@ Ideas knocking about in my head
 * CIAs replaced with a CPLD
     * Saves having to source CIAs and can change the protection on the I/O to stop them dying when hot plugging etc
 
+* Coin-cell holder for battery
+
 * Gary & Ramsey replaced with CPLD/FPGA?
     * Is an idea, could maybe help having to source them and by doing that could help with the Chipram update and possibly some other bits as well.
     * CIAs into same FPGA?1?
