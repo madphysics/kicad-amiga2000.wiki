@@ -6,6 +6,10 @@ Some ideas that have been knocking about in my head over the state of my own A20
 
 Ideas knocking about in my head
 
+* 4 layer board, mostly SMT chips.
+    * Use capacitor arrays, SMT arrays for resistors rather then though hole.
+    * EMI SMT "T" components (murata make them I think)
+
 * Change the chipram from 8x (256k x 4) (1 Megabyte) to support the chance to use a 2MB Agnus directly, with jumpers to chose 512/1024/2048 versions.
     * maybe 4x 44C1000 chips (1M x 4) to give 2048kB
     * maybe 4x (512k x 8) to give 2048kB
@@ -19,10 +23,10 @@ Ideas knocking about in my head
     * if using the 68HC000 to go above it would need some local clock changes and some logic to sort out the EClk for CIA access,
     * If changing things, maybe a cpld to remove the Data bus buffers and it can then include this logic etc. Then jumpers to select clock 2x, 4x mode etc.
 
+* Replace clock chip with the Epson version, no ext oscillator. Also fix/remove battery charge circuit, so it's a simple coin cell.
+
 * CIAs replaced with a CPLD
     * Saves having to source CIAs and can change the protection on the I/O to stop them dying when hot plugging etc
-
-* Coin-cell holder for battery
 
 * Gary & Ramsey replaced with CPLD/FPGA?
     * Is an idea, could maybe help having to source them and by doing that could help with the Chipram update and possibly some other bits as well.
@@ -34,7 +38,9 @@ Ideas knocking about in my head
 * Power supply change to allow ATX directly
     * Use ATX 20/24 pin connector.
     * Need to generate the -5 directly from 12V
-    * Consider just using +/-12V and generating +/-5v directly? Or even just using 12V and generate everything on board?
+    * Consider just using +/-12V and generating +/-5v directly?
+    * Or even just using 12V and generate everything on board, see what is needed to generate at the power levels needed. Then can use basic AC->12V.
+    * Tick signal replacement? Switchable 50/60Hz? Can use a counter style, with jumper to select 50 or 60 Hz
 
 * Flashrom replacement for Kickstart?
     * Allow maybe 2 images, and allow selection between the two.
@@ -42,6 +48,9 @@ Ideas knocking about in my head
     * Initial image programming? Maybe sockets for chips? (2x 8bit wide?)
     * Needs looking into, would like it use existing KS ROM maybe and have flash as a "switchable" update. Need to see if there are any parallel flash chips that can be programmed via SPI or such.
 
+* Potentially a PS2 or USB to Amiga module, based off another project. Maybe as an add in module? Mount the KB connector or module etc. Potentially use this to "detect" power on key presses and maybe select kickstarts etc.
+
 * Built in flicker fixer?
     * With header on board to allow a DB15 to be connected.
     * Needs to pass though > 15kHz modes.
+    * See what options. Maybe do a header that takes the pi zero based one that exists. fit it in the someplace near the video slot
