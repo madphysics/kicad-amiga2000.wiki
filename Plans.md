@@ -11,11 +11,11 @@ Ideas knocking about in my head
     * EMI SMT "T" components (murata make them I think)
 
 * Change the chipram from 8x (256k x 4) (1 Megabyte) to support the chance to use a 2MB Agnus directly, with jumpers to chose 512/1024/2048 versions.
-    * maybe 4x 44C1000 chips (1M x 4) to give 2048kB
-    * maybe 4x (512k x 8) to give 2048kB
-    * Needs checking on some methods people have used, likely involving hacks from Gary and Agnus and some RAS rejigging.
+    * Move to SRAM based, so need 16Mbit total, as either 1Mx16 or 2* 1Mx8 (In parallel) can get 5V acceptable chips
+        * IS62C10248al, AS6C8008-55ZIN or CY62167ELL-45ZXI -- Potentially put footprints in for both so Either option can be used. Needs to be checked.
+    * Interface from Agnus needs to be changed to handle CAS/RAS being converted into full address range and then using CAS/RAS to generte the CE and OE/WE flags as well. Can do with discrete logic.
         * Looks like RAS1 becomes an address line with 2Meg Agnus, and so only 1 RAS/bank then. So to swap between the 2 modes would need to handle using the fact on a 512/1Meg system you have 2 banks and so use either RAS as the trigger, and then use RAS1 as an address indicator.
-    * Looks like DRAM is so damn hard to find in 5V these days, possibly use SRAM and re-jig the interface to it to demux the column and row addresses. A 1Mx16 SRAM would than cover the 2MBytes needed. Has A0-A19 (20 bits) with nBLE, nBHE, nOE, nCE, nWE. 
+    
     * XCLK issues with the 2Meg chip, needs some kind of external XCLK mux circuit, on A3000 it is inside Gary etc. See [https://www.vcfed.org/forum/forum/genres/commodore/77272-amiga-2000-2mb-chip-ram-upgrade-and-genlock-timing](https://www.vcfed.org/forum/forum/genres/commodore/77272-amiga-2000-2mb-chip-ram-upgrade-and-genlock-timing) But looks like need to use the XCLKEN to swap between the XCLK from Video ports and the 28MHz Oscillator, and then feed that output into Agnus on it's 28Mhz Clock. Can you do this with the old Agnus? (Checking A600, it does this.. it also does some bonkers stuff with the XCLKEN as well, not sure why.)
 
 
