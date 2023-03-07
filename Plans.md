@@ -9,6 +9,8 @@ Ideas knocking about in my head
 * 4 layer board, mostly SMT chips.
     * Use capacitor arrays, SMT arrays for resistors rather then though hole.
     * EMI SMT "T" components (murata make them I think)
+    * Move to HCT logic family for discrete bits. I think that is compatible.
+
 
 * Change the chipram from 8x (256k x 4) (1 Megabyte) to support the chance to use a 2MB Agnus directly, with jumpers to chose 512/1024/2048 versions.
     * Move to SRAM based, so need 16Mbit total, as either 1Mx16 or 2* 1Mx8 (In parallel) can get 5V acceptable chips
@@ -54,3 +56,7 @@ Ideas knocking about in my head
     * With header on board to allow a DB15 to be connected.
     * Needs to pass though > 15kHz modes.
     * See what options. Maybe do a header that takes the pi zero based one that exists. fit it in the someplace near the video slot
+
+## Wilder Ideas
+* Could add the 2620/2630 onto the board, or design it in as a 020/030 version of the A2000? So use SRAM for fastram etc, have to consider the bus logic.. Is an mad idea... 
+* Potential for one of the 68k replacement projects onto the board? Pi based etc?
